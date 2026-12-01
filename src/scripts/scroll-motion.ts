@@ -1,9 +1,6 @@
 // One scroll scheduler for the page. CSS is enhanced only after initialization.
 const root = document.documentElement;
-const reducedMotion = {
-  matches: false,
-  addEventListener: () => {}
-};
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const desktop = matchMedia("(min-width: 1024px) and (min-height: 720px)");
 const projectViewport = matchMedia("(min-height: 620px)");
 const nav = document.querySelector<HTMLElement>("#main-nav");
@@ -68,6 +65,7 @@ const journey = document.querySelector<HTMLElement>('[data-motion="journey"]');
 const steps = Array.from(journey?.querySelectorAll<HTMLElement>("li") ?? []);
 const about = document.querySelector<HTMLElement>('[data-motion="about"]');
 const aboutItems = Array.from(about?.querySelectorAll<HTMLElement>("[data-about-reveal]") ?? []);
+const aboutParagraphs = Array.from(about?.querySelectorAll<HTMLElement>("[data-about-fade]") ?? []);
 const aboutTypeGroups = Array.from(about?.querySelectorAll<HTMLElement>("[data-about-type]") ?? []).map(element => {
   const text = element.textContent ?? "";
   const characters = element.dataset.aboutType === "characters";
@@ -280,6 +278,11 @@ function update() {
   }
 
   if (about && nearby.has(about)) {
+    aboutParagraphs.forEach(paragraph => {
+      if (paragraph.getBoundingClientRect().top < innerHeight * 0.96) {
+        paragraph.classList.add("is-visible");
+      }
+    });
     aboutItems.forEach(item => {
       const bounds = item.getBoundingClientRect();
       // Use a long scroll range so the content rises gradually instead of popping in.

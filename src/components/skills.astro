@@ -67,6 +67,23 @@ const categories = [
       "Linux CLI",
       "Swagger / OpenAPI"
     ]
+  },
+  {
+    "id": "applied-ai",
+    "name": "Intelligence artificielle générative",
+    "shortName": "Applied AI",
+    "title": "Intelligence artificielle générative",
+    "description": "Intégration de modèles de langage dans des applications logicielles, génération de réponses structurées et exploration des architectures d’agents intelligents.",
+    "context": "Applied AI · En cours d’acquisition",
+    "technologies": [
+      "Python",
+      "Large Language Models (LLM)",
+      "LLM API Integration",
+      "Pydantic",
+      "Structured Outputs (JSON)",
+      "Token Optimization",
+      "AI Agents — en cours d’acquisition"
+    ]
   }
 ];
 
@@ -108,7 +125,8 @@ const categories = [
         <div class="skill-row">
           <span class="number">0{index + 1}</span>
           <div class="skill-meta">
-            <h3>{category.id === 'data' ? 'Database' : category.id === 'devops' ? 'DevOps & QA' : category.name}</h3>
+            <h3>{category.id === 'applied-ai' && <svg class="ai-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="6" r="2"/><circle cx="20" cy="6" r="2"/><circle cx="4" cy="18" r="2"/><circle cx="20" cy="18" r="2"/><path d="M9.5 10.4 5.7 7.2m8.8 3.2 3.8-3.2m-8.8 6.4-3.8 3.2m8.8-3.2 3.8 3.2"/></svg>}{category.id === 'data' ? 'Database' : category.id === 'devops' ? 'DevOps & QA' : category.name}</h3>
+            {category.id === 'applied-ai' && <p class="skill-description">{category.description}</p>}
             {category.href ? <a class="skill-subtitle" href={category.href}>{category.context}</a> : <span class="skill-subtitle">{category.context}</span>}
           </div>
           <div class="tags">{category.technologies.map(tech => <span>{tech}</span>)}</div>
@@ -200,7 +218,7 @@ const categories = [
 
   .skill-row {
     display: grid;
-    grid-template-columns: 50px 200px 1fr;
+    grid-template-columns: 50px minmax(220px, 265px) 1fr;
     gap: 24px;
     padding: 28px 0;
     align-items: start;
@@ -227,6 +245,8 @@ const categories = [
     font-size: 1.35rem;
     color: var(--text-main);
   }
+  .ai-icon { width: 1.15em; height: 1.15em; margin-right: 8px; vertical-align: -0.12em; color: var(--primary); }
+  .skill-description { margin: 5px 0 8px; color: var(--text-muted); font-size: 0.78rem; line-height: 1.55; }
 
   .skill-subtitle {
     font-size: 0.72rem;

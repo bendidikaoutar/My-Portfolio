@@ -5,6 +5,19 @@ import dishlyMark from "../assets/dishly-mark.png";
 
 const projects = [
   {
+    title: "IntelliOps",
+    category: "Software Engineering · DevSecOps · Agentic AI",
+    description: "IntelliOps vise à réunir les alertes DevSecOps dispersées dans une plateforme SaaS multi-organisations afin de réduire le bruit et de faciliter l’analyse des incidents. Un workflow de trois agents est envisagé pour traiter les événements et notifier les équipes, avec validation humaine des actions sensibles.",
+    scope: [
+      "Architecture SaaS multi-tenant, gestion des organisations et contrôle d’accès RBAC.",
+      "Collecte, normalisation et corrélation des événements DevSecOps.",
+      "Analyse intelligente et gestion des incidents par une architecture multi-agents.",
+      "Intégration des LLM et du RAG, orchestration avec LangGraph.",
+      "Supervision des pipelines CI/CD, des vulnérabilités et des infrastructures conteneurisées.",
+      "Notifications ciblées, traçabilité et validation humaine des actions sensibles."
+    ]
+  },
+  {
     title: "Dishly",
     category: "Application Full Stack",
     tagline: "Plateforme culinaire collaborative & API REST",
@@ -47,15 +60,16 @@ const projects = [
   }
 ];
 
-const featuredProject = projects[0];
-const otherProjects = projects.slice(1);
+const intelliOps = projects[0];
+const featuredProject = projects[1];
+const otherProjects = projects.slice(2);
 ---
 
 <section id="projects" class="projects">
   <div class="container">
     <header class="projects-header">
       <div>
-        <p class="section-label">04 <span>/</span> projets sélectionnés</p>
+        <p class="section-label">04 <span>/</span> {projects.length} projets sélectionnés</p>
         <h2>Des idées.<br /><span>Du code. Des projets.</span></h2>
       </div>
       <div class="header-intro">
@@ -64,8 +78,42 @@ const otherProjects = projects.slice(1);
       </div>
     </header>
 
-    <article class="featured-project" id="project-dishly">
-      <div class="project-bar"><span>01 / dishly</span><span>Projet Full Stack</span></div>
+    <div class="other-projects" data-motion="projects">
+      <div class="project-slot featured-slot" style="--project-index: 0"><article class="featured-project project-card intelliops-project" id="project-intelliops">
+      <div class="project-bar"><span>01 / intelliops</span><span>Projet académique collaboratif</span></div>
+      <div class="intelliops-body">
+        <div class="intelliops-overline"><p class="project-label">{intelliOps.category}</p><span class="status-badge">En développement</span></div>
+        <h3 class="intelliops-title">{intelliOps.title}</h3>
+        <div class="intelliops-overview">
+          <p class="intelliops-description">{intelliOps.description}</p>
+          <div class="intelliops-flow">
+            <h4>Workflow cible <span>· 3 agents</span></h4>
+            <ol aria-label="Workflow cible d’IntelliOps">
+              <li>Sources DevSecOps</li>
+              <li>Collecte & normalisation</li>
+              <li>Filtrage & analyse</li>
+              <li>Notification</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <details class="technical-details intelliops-details">
+        <summary><span>À l’intérieur du projet <small class="intelliops-scope-note">· périmètre et stack cibles, en développement</small></span><span class="expand-icon" aria-hidden="true">+</span></summary>
+        <div class="intelliops-bottom">
+          <div class="intelliops-scope">
+            <h4>Périmètre du projet</h4>
+            <ul>{intelliOps.scope.map(item => <li>{item}</li>)}</ul>
+          </div>
+          <dl class="intelliops-tech">
+            <div><dt>Stack technique</dt><dd>Laravel · PHP · Python · REST API · UML</dd></div>
+            <div><dt>IA & écosystème DevSecOps</dt><dd>LangChain · LangGraph · RAG · GitLab · Jenkins · Docker · Kubernetes · Prometheus</dd></div>
+          </dl>
+        </div>
+      </details>
+      </article></div>
+
+      <div class="project-slot featured-slot" style="--project-index: 1"><article class="featured-project project-card" id="project-dishly">
+      <div class="project-bar"><span>02 / dishly</span><span>Projet Full Stack</span></div>
       <div class="featured-body">
         <div class="featured-content">
           <p class="project-label">APPLICATION CULINAIRE</p>
@@ -89,12 +137,11 @@ const otherProjects = projects.slice(1);
           <ApiPlayground />
         </div>
       </details>
-    </article>
+      </article></div>
 
-    <div class="other-projects" data-motion="projects">
       {otherProjects.map((project, idx) => (
-        <div class="project-slot" style={`--project-index: ${idx}`}><article class="project-card" id={['project-muestra', 'project-sehati', 'project-studio', 'project-budget'][idx]}>
-          <div class="project-bar"><span>0{idx + 2} / {['muestra', 'sehati', 'generative-studio', 'budget-app'][idx]}</span><span aria-hidden="true">⌁</span></div>
+        <div class="project-slot" style={`--project-index: ${idx + 2}`}><article class="project-card" id={['project-muestra', 'project-sehati', 'project-studio', 'project-budget'][idx]}>
+          <div class="project-bar"><span>0{idx + 3} / {['muestra', 'sehati', 'generative-studio', 'budget-app'][idx]}</span><span aria-hidden="true">⌁</span></div>
           <div class="card-content">
             <p class="project-label">{project.category}</p>
             <h3>{project.title}</h3>
@@ -125,6 +172,31 @@ const otherProjects = projects.slice(1);
   .header-intro a:hover { text-decoration: underline; text-underline-offset: 4px; }
   .featured-project, .project-card { background: var(--card); border: 1px solid var(--card-border); border-radius: 10px; overflow: hidden; scroll-margin-top: 100px; }
   .featured-project { margin-bottom: 24px; box-shadow: var(--shadow-sm); }
+  .other-projects .featured-project { margin-bottom: 0; }
+  .intelliops-body { padding: 32px 36px; }
+  .intelliops-overline { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px; margin-bottom: 12px; }
+  .intelliops-overline .project-label { margin: 0; }
+  .status-badge { display: inline-flex; align-items: center; padding: 5px 9px; border-radius: 4px; border: 1px solid var(--accent-amber); background: var(--accent-amber-light); color: var(--accent-amber); font: 700 0.68rem var(--font-mono); }
+  .intelliops-title { margin-bottom: 20px; font-size: clamp(2rem, 4vw, 2.8rem); }
+  .intelliops-overview, .intelliops-bottom { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 40px; }
+  .intelliops-description { max-width: 56ch; margin: 0; color: var(--text-muted); font-size: 0.92rem; line-height: 1.8; }
+  .intelliops-flow { min-width: 0; padding: 16px 18px; border: 1px solid var(--card-border); border-radius: 7px; background: var(--bg-subtle); }
+  .intelliops-body h4 { margin: 0 0 12px; color: var(--text-main); font-size: 0.82rem; }
+  .intelliops-flow h4 span { color: var(--text-soft); font-weight: 400; }
+  .intelliops-flow ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; counter-reset: workflow; }
+  .intelliops-flow li { min-width: 0; border-top: 2px solid var(--accent-sage); padding-top: 7px; color: var(--text-muted); font: 0.7rem/1.45 var(--font-mono); counter-increment: workflow; overflow-wrap: anywhere; }
+  .intelliops-flow li::before { content: counter(workflow, decimal-leading-zero); display: block; margin-bottom: 4px; color: var(--primary); font-weight: 700; }
+  .intelliops-bottom { padding: 4px 36px 28px; }
+  .intelliops-scope-note { color: var(--text-soft); font-size: 0.7rem; font-weight: 400; }
+  .intelliops-scope h4 { margin: 0 0 12px; color: var(--text-main); font-size: 0.82rem; }
+  .intelliops-scope ul { margin: 0; padding-left: 18px; }
+  .intelliops-scope li { color: var(--text-muted); font-size: 0.8rem; line-height: 1.65; }
+  .intelliops-scope li + li { margin-top: 5px; }
+  .intelliops-scope li::marker { color: var(--accent-sage); }
+  .intelliops-tech { display: grid; gap: 10px; margin: 0; }
+  .intelliops-tech div { min-width: 0; }
+  .intelliops-tech dt { margin-bottom: 3px; }
+  .intelliops-tech dd { color: var(--text-muted); font-size: 0.78rem; line-height: 1.6; overflow-wrap: anywhere; }
   .project-bar { background: var(--bg-subtle); padding: 13px 22px; border-bottom: 1px solid var(--card-border); display: flex; justify-content: space-between; gap: 16px; color: var(--text-muted); font: 0.7rem var(--font-mono); }
   .featured-body { padding: 36px; }
   .featured-content { min-width: 0; }
@@ -151,17 +223,23 @@ const otherProjects = projects.slice(1);
   .api-demo { padding: 0 24px 24px; min-width: 0; }
   .simulation-note { font-size: 0.8rem; line-height: 1.7; color: var(--text-muted); margin: 0 0 16px; }
   .other-projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+  .featured-slot { grid-column: 1 / -1; }
   .project-card { transition: border-color 0.2s ease; }
   .project-card:hover { border-color: var(--primary); }
   .card-content { padding: 28px; }
   .team-note { color: var(--primary); font-size: 0.78rem; margin: -8px 0 20px; }
   .project-highlights { margin: 0; padding: 0 28px 22px 42px; color: var(--text-muted); font-size: 0.85rem; line-height: 2; }
   .project-highlights li::marker { color: var(--accent-sage); }
-  @media (max-width: 900px) { .projects-header { grid-template-columns: 1fr; gap: 24px; } .featured-body { padding: 24px; } }
+  @media (max-width: 900px) { .projects-header { grid-template-columns: 1fr; gap: 24px; } .featured-body { padding: 24px; } .intelliops-body { padding: 24px; } .intelliops-bottom { padding: 4px 24px 24px; } .intelliops-overview, .intelliops-bottom { gap: 20px; } .intelliops-flow ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 600px) {
     .projects { padding: 68px 0; }
     .container { width: calc(100% - 32px); }
     .other-projects { grid-template-columns: 1fr; }
+    .intelliops-body { padding: 20px; }
+    .intelliops-title { margin-bottom: 14px; }
+    .intelliops-overview, .intelliops-bottom { grid-template-columns: 1fr; gap: 18px; }
+    .intelliops-bottom { padding: 4px 20px 20px; }
+    .intelliops-flow { padding: 14px; }
     .card-content, .featured-body { padding: 20px; }
     .dishly-icon { width: 52px; height: 52px; }
     .featured-heading h3 { font-size: 2.2rem; }

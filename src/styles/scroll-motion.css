@@ -20,6 +20,15 @@
     scale(calc(0.97 + var(--about-entrance, 0) * 0.03));
   will-change: opacity, transform;
 }
+.scroll-motion #about [data-about-fade] {
+  opacity: 0.35;
+  transform: translateY(12px);
+  transition: opacity 500ms ease, transform 500ms ease;
+}
+.scroll-motion #about [data-about-fade].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
 .scroll-motion #about .about-type-token {
   opacity: 0.1;
   transition: opacity 120ms ease;
@@ -80,6 +89,7 @@
   .other-projects.is-stacked { padding-bottom: 0; }
   .scroll-motion .hero .workspace, .other-projects .project-card, .contact > .container,
   .scroll-motion #about [data-about-reveal], .scroll-motion #about [data-motion="journey"] li { transform: none !important; opacity: 1 !important; }
+  .scroll-motion #about [data-about-fade] { transform: none !important; opacity: 1 !important; transition: none !important; }
   .scroll-motion #about .about-type-token { opacity: 1 !important; transition: none !important; }
   .scroll-motion #about .about-type-token.has-caret::after { display: none; }
   .arch-flow .data-packet, .arch-flow .live-dot { animation: none !important; }

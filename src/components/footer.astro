@@ -16,6 +16,26 @@
   </div>
 </footer>
 
+<script>
+  const backToTop = document.querySelector<HTMLAnchorElement>(".back-to-top");
+
+  backToTop?.addEventListener("click", (event) => {
+    if (!window.matchMedia("(max-width: 820px)").matches) return;
+
+    event.preventDefault();
+    if (window.location.hash !== "#home") {
+      window.history.replaceState(null, "", "#home");
+    }
+    const root = document.documentElement;
+    const previousScrollBehavior = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    window.scrollTo(0, 0);
+    requestAnimationFrame(() => {
+      root.style.scrollBehavior = previousScrollBehavior;
+    });
+  });
+</script>
+
 <style>
   footer {
     padding: 32px 0;
@@ -61,6 +81,10 @@
     color: var(--primary);
     border-color: var(--primary);
     transform: translateY(-2px);
+  }
+
+  @media (max-width: 820px) {
+    .back-to-top { min-height: 44px; }
   }
 
   @media (max-width: 520px) {

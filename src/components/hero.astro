@@ -7,8 +7,8 @@ const base = `${import.meta.env.BASE_URL}/`;
     <div class="hero-content">
       <p class="eyebrow"><span aria-hidden="true">~/</span> BIENVENUE DANS MON UNIVERS</p>
       <h1>Kaoutar<span>Bendidi<span class="cursor" aria-hidden="true">_</span></span></h1>
-      <p class="hero-role">Élève ingénieure en informatique<br /><span>Développement Full Stack</span></p>
-      <p class="description">Je développe des applications web et j’explore les systèmes qui les font fonctionner. Du modèle de données à l’interface, j’apprends en construisant.</p>
+      <p class="hero-role">Élève ingénieure en 4e année de génie informatique<br /><span>Software Engineering · Full Stack · DevOps · Applied AI</span></p>
+      <p class="description">Je m’intéresse à l’architecture logicielle, au développement backend et à la sécurité applicative. J’explore l’intégration de l’IA générative dans les applications en construisant des projets concrets. Je recherche un stage PFA.</p>
       <div class="buttons">
         <a href="#projects" class="primary">Explorer mes projets <span aria-hidden="true">↗</span></a>
         <a href={`${base}cv-kaoutar-bendidi.pdf`} class="secondary" download>Télécharger mon CV <span aria-hidden="true">↓</span></a>
@@ -19,23 +19,26 @@ const base = `${import.meta.env.BASE_URL}/`;
       <div class="workspace-title"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>kaoutar / workspace</span><span aria-hidden="true">⌘</span></div>
       <div class="workspace-tabs"><span class="active-tab"><span class="ts-badge">TS</span> profil.ts</span><a href="#projects">projets/ <span aria-hidden="true">↗</span></a></div>
       <div class="editor">
-        <div class="line-numbers" aria-hidden="true">{Array.from({length: 18}, (_, i) => <span>{i + 1}</span>)}</div>
+        <div class="line-numbers" aria-hidden="true">{Array.from({length: 21}, (_, i) => <span>{i + 1}</span>)}</div>
         <pre tabindex="0" aria-label="Profil TypeScript"><code><span class="comment">// Apprendre. Construire. Itérer.</span>
 <span class="keyword">const</span> <span class="variable">profil</span> = &#123;
   <span class="property">nom</span>: <span class="string">"Kaoutar Bendidi"</span>,
   <span class="property">formation</span>: <span class="string">"Génie informatique"</span>,
   <span class="property">année</span>: <span class="number">4</span>,
-  <span class="property">focus</span>: <span class="string">"Full Stack · DevOps · DevSecOps"</span>,
+  <span class="property">focus</span>: <span class="string">"Software Engineering · DevOps · AI"</span>,
   <span class="property">stack</span>: &#123;
-    <span class="property">front</span>: <span class="string">"JavaScript · Tailwind · Vue"</span>,
-    <span class="property">back</span>: <span class="string">"Java · JavaScript · Prisma · Node.js · Express.js · PHP"</span>,
-    <span class="property">data</span>: <span class="string">"PostgreSQL"</span>
+    <span class="property">front</span>: <span class="string">"React · Vue · TypeScript"</span>,
+    <span class="property">back</span>: <span class="string">"Node.js · Express · Java · PHP"</span>,
+    <span class="property">data</span>: <span class="string">"PostgreSQL · MySQL · Prisma"</span>,
+    <span class="property">ai</span>: <span class="string">"Python · LLM APIs · Pydantic"</span>
   &#125;,
   <span class="property">apprentissage</span>: [
     <span class="string">"Design Patterns"</span>,
-    <span class="string">"Administration systèmes"</span>
+    <span class="string">"Administration Linux"</span>,
+    <span class="string">"Agentic AI"</span>,
+    <span class="string">"DevSecOps"</span>
   ],
-  <span class="property">recherche</span>: <span class="string">"Stage"</span>
+  <span class="property">recherche</span>: <span class="string">"Stage PFA"</span>
 &#125; <span class="keyword">as const</span>;
 <span class="comment">// La suite se construit en projets.</span></code></pre>
       </div>
@@ -43,7 +46,7 @@ const base = `${import.meta.env.BASE_URL}/`;
       <div class="workspace-status"><span>⑂ main</span><span>TypeScript <span aria-hidden="true">·</span> UTF-8</span></div>
     </div>
   </div>
-  <div class="hero-footer"><span><i aria-hidden="true"></i> À la recherche d’un stage</span><a href="#about">Découvrir mon parcours <span aria-hidden="true">↓</span></a></div>
+  <div class="hero-footer"><span><i aria-hidden="true"></i> À la recherche d’un stage PFA</span><a href="#about">Découvrir mon parcours <span aria-hidden="true">↓</span></a></div>
 </section>
 
 <style>
@@ -76,9 +79,9 @@ const base = `${import.meta.env.BASE_URL}/`;
   .workspace-tabs a { color: #9eacc3; }
   .workspace-tabs a:hover { color: #e1d3ff; background: #1d293c; }
   .ts-badge { color: #8cbcff; font-size: 0.65rem; font-weight: 700; }
-  .editor { display: flex; padding: 24px 0; font-size: 0.74rem; line-height: 1.95; }
+  .editor { display: flex; min-width: 0; padding: 24px 0; font-size: 0.74rem; line-height: 1.95; }
   .line-numbers { display: flex; flex-direction: column; padding: 0 14px 0 18px; color: #65748b; text-align: right; user-select: none; }
-  pre { margin: 0; padding-right: 20px; min-width: 0; overflow-x: auto; font: inherit; }
+  pre { margin: 0; padding-right: 20px; min-width: 0; max-width: 100%; overflow-x: auto; font: inherit; }
   code { font: inherit; }
   .comment { color: #96a4ba; } .keyword { color: #c8a9ff; } .variable { color: #a8cfff; } .property { color: #d9e2f2; } .string { color: #8ee0c1; } .number { color: #f4c48a; }
   .terminal { padding: 16px 20px; border-top: 1px solid #2b3547; background: #131c2b; font-size: 0.7rem; }
