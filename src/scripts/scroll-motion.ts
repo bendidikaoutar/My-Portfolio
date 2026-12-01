@@ -3,6 +3,7 @@ const root = document.documentElement;
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const desktop = matchMedia("(min-width: 1024px) and (min-height: 720px)");
 const projectViewport = matchMedia("(min-height: 620px)");
+const phoneProjects = matchMedia("(max-width: 600px)");
 const nav = document.querySelector<HTMLElement>("#main-nav");
 const hero = document.querySelector<HTMLElement>('[data-motion="hero"]');
 const editor = hero?.querySelector<HTMLPreElement>(".editor pre");
@@ -183,7 +184,7 @@ function measure() {
   architecture?.style.setProperty("--architecture-distance", `${innerHeight * 0.8}px`);
 
   // Measure at the final single-column width, even when the stack is expanded.
-  const projectMotion = !reducedMotion.matches && projectViewport.matches;
+  const projectMotion = !reducedMotion.matches && (projectViewport.matches || phoneProjects.matches);
   projects?.classList.toggle("is-scroll-layout", projectMotion);
   projects?.classList.remove("is-stacked");
   // Pointer clicks may open details without cancelling the stack. Keyboard focus
@@ -192,13 +193,18 @@ function measure() {
   let titleHeight = 0;
   projectInsets = slots.map((slot, index) => {
     // Leave the previous title bars exposed, with 12px extra separation per window.
-    const inset = navHeight + 24 + index * 12 + titleHeight;
+    const stackedInset = navHeight + 24 + index * 12 + titleHeight;
+    // A phone card can be taller than the viewport. Let its top scroll away
+    // before it sticks so the bottom remains readable as the next card arrives.
+    const inset = phoneProjects.matches
+      ? Math.min(stackedInset, innerHeight - cards[index].offsetHeight - 24)
+      : stackedInset;
     slot.style.setProperty("--project-top", `${inset}px`);
     titleHeight += cards[index].querySelector<HTMLElement>(".project-bar")?.offsetHeight ?? 0;
     return inset;
   });
-  projectsPinned = projectMotion && !interacting && cards.every((card, index) =>
-    card.offsetHeight <= innerHeight - projectInsets[index] - 24);
+  projectsPinned = projectMotion && !interacting && (phoneProjects.matches || cards.every((card, index) =>
+    card.offsetHeight <= innerHeight - projectInsets[index] - 24));
   // Read the slots before restoring sticky positioning; offsetTop can reflect sticky displacement.
   projectStarts = slots.map(slot => slot.offsetTop);
   projects?.classList.toggle("is-stacked", projectsPinned);
@@ -355,6 +361,7 @@ window.addEventListener("resize", () => schedule(true), { passive: true });
 window.addEventListener("pageshow", () => schedule(true));
 desktop.addEventListener("change", () => schedule(true));
 projectViewport.addEventListener("change", () => schedule(true));
+phoneProjects.addEventListener("change", () => schedule(true));
 reducedMotion.addEventListener("change", preferenceChanged);
 visualViewport?.addEventListener("resize", () => schedule(true), { passive: true });
 document.fonts?.ready.then(() => schedule(true));
