@@ -6,6 +6,7 @@ const { categories } = Astro.props;
 
 <div class="mobile-skills-scene" data-motion="mobile-skills">
 <div class="mobile-skills" data-mobile-skills>
+  <div class="skills-bar" data-skills-bar>
   <div class="explorer-header" aria-hidden="true"><span>&lt;/&gt; stack.config</span><span>{categories.length} catégories</span></div>
   <div class="category-controls" role="group" aria-label="Choisir une catégorie de compétences">
     {categories.map((category, index) => (
@@ -13,6 +14,7 @@ const { categories } = Astro.props;
         {category.shortName ?? category.name}
       </button>
     ))}
+  </div>
   </div>
   <div class="category-panels">
     {categories.map((category, index) => (
@@ -38,27 +40,25 @@ const { categories } = Astro.props;
   .mobile-skills-scene { display: none; }
   @media (max-width: 767px) {
     .mobile-skills-scene { display: block; position: relative; }
-    .mobile-skills-scene.is-pinned { height: calc(var(--mobile-skills-height) + var(--mobile-skills-distance)); }
-    .is-pinned .mobile-skills { position: sticky; top: calc(var(--motion-nav-height) + 12px); }
-    .is-interactive .category-panels { display: grid; }
-    .is-interactive .category-panel { grid-area: 1 / 1; min-width: 0; }
-    .is-interactive .category-panel[hidden] { display: block; visibility: hidden; pointer-events: none; }
-    .is-pinned .category-panel:not([hidden]) { animation: skill-enter 180ms ease-out; }
-    .is-pinned .explorer-header { position: relative; }
-    .is-pinned .explorer-header::after { content: ""; position: absolute; bottom: 0; left: 0; width: 100%; height: 2px; background: var(--accent-sage); transform: scaleX(var(--skills-progress, 0)); transform-origin: left; }
     .mobile-skills { display: block; border: 1px solid var(--card-border); border-radius: 10px; background: var(--card); overflow: hidden; }
+    /* The category bar stays under the navigation while every category scrolls past it. */
+    .mobile-skills.is-interactive { overflow: visible; }
+    .is-interactive .skills-bar { position: sticky; top: var(--motion-nav-height, 70px); z-index: 2; background: var(--card); border-radius: 9px 9px 0 0; border-bottom: 1px solid var(--card-border); }
+    .is-interactive .explorer-header { position: relative; border-radius: 9px 9px 0 0; }
+    .is-interactive .explorer-header::after { content: ""; position: absolute; bottom: -1px; left: 0; width: 100%; height: 2px; background: var(--accent-sage); transform: scaleX(var(--skills-progress, 0)); transform-origin: left; }
+    :global(.scroll-motion) .is-interactive .category-panel { opacity: 0; transform: translateY(18px); transition: opacity 0.5s ease, transform 0.5s ease; }
+    :global(.scroll-motion) .is-interactive .category-panel.is-visible { opacity: 1; transform: none; }
     .explorer-header { display: flex; justify-content: space-between; gap: 10px; padding: 14px 18px; background: var(--bg); border-bottom: 1px solid var(--card-border); font: 0.72rem var(--font-mono); color: var(--text-soft); }
     .explorer-header span:first-child { color: var(--primary); }
     .category-controls { display: none; }
-    .is-interactive .category-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 16px 14px 0; }
-    .category-controls button { grid-column: auto; min-height: 44px; min-width: 0; padding: 8px 4px; font-size: 0.75rem; font-weight: 600; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text-muted); cursor: pointer; touch-action: manipulation; }
+    .is-interactive .category-controls { position: relative; display: flex; gap: 6px; padding: 12px 14px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+    .is-interactive .category-controls::-webkit-scrollbar { display: none; }
+    .category-controls button { flex: 0 0 auto; white-space: nowrap; min-height: 40px; padding: 8px 14px; font-size: 0.75rem; font-weight: 600; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text-muted); cursor: pointer; touch-action: manipulation; }
     .category-controls button[aria-pressed="true"] { background: var(--primary-light); border-color: var(--primary); color: var(--primary); }
     .category-controls button:hover { border-color: var(--primary); }
     .category-controls button:focus-visible { outline-offset: 2px; }
     .category-panel { padding: 24px 20px 20px; }
-    .category-panel[hidden] { display: none; }
     .category-panel + .category-panel { border-top: 1px solid var(--card-border); }
-    .is-interactive .category-panel { border-top: 0; }
     .category-index { margin: 0 0 12px; font: 0.72rem var(--font-mono); color: var(--accent-sage); }
     h3 { margin: 0 0 12px; font-size: 1.2rem; line-height: 1.4; letter-spacing: -0.4px; color: var(--text-main); }
     .ai-icon { width: 1.1em; height: 1.1em; margin-right: 8px; vertical-align: -0.14em; color: var(--primary); }
@@ -73,18 +73,9 @@ const { categories } = Astro.props;
     .category-context a:hover { text-decoration: underline; text-underline-offset: 4px; }
   }
   @media (max-width: 359px) {
-    .is-interactive .category-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .category-controls button,
-    .category-controls button:nth-child(4),
-    .category-controls button:nth-child(5) { grid-column: auto; }
-    .category-controls button:last-child:nth-child(odd) { grid-column: 1 / -1; }
     .category-panel { padding: 20px 16px 16px; }
   }
-  @keyframes skill-enter {
-    from { opacity: 0.5; transform: translateY(8px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
   @media (prefers-reduced-motion: reduce) {
-    .category-panel { animation: none !important; }
+    .category-panel { opacity: 1 !important; transform: none !important; transition: none !important; }
   }
 </style>

@@ -112,29 +112,55 @@ const contact = document.querySelector<HTMLElement>('[data-motion="contact"]');
 const scenes = Array.from(document.querySelectorAll<HTMLElement>("[data-motion]"));
 const mobileSkillsScene = document.querySelector<HTMLElement>('[data-motion="mobile-skills"]');
 const mobileSkills = mobileSkillsScene?.querySelector<HTMLElement>("[data-mobile-skills]");
+const skillsBar = mobileSkills?.querySelector<HTMLElement>("[data-skills-bar]");
+const skillControls = mobileSkills?.querySelector<HTMLElement>(".category-controls");
 const skillButtons = Array.from(mobileSkills?.querySelectorAll<HTMLButtonElement>("[data-category]") ?? []);
 const skillPanels = Array.from(mobileSkills?.querySelectorAll<HTMLElement>("[data-panel]") ?? []);
-let skillsPinned = false;
-let skillsDistance = 1;
 let selectedSkill = -1;
 
+// Every category stays in the page flow; scrolling only changes the highlighted button.
 function selectSkill(index: number) {
   if (index === selectedSkill) return;
   selectedSkill = index;
   skillButtons.forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
-  skillPanels.forEach((panel, i) => { panel.hidden = i !== index; });
+  const button = skillButtons[index];
+  if (skillControls && button) {
+    skillControls.scrollTo({
+      left: button.offsetLeft - (skillControls.clientWidth - button.offsetWidth) / 2,
+      behavior: reducedMotion.matches ? "auto" : "smooth",
+    });
+  }
 }
 if (mobileSkills) {
   selectSkill(0);
   mobileSkills.classList.add("is-interactive");
 }
 skillButtons.forEach((button, index) => button.addEventListener("click", () => {
-  selectSkill(index);
-  if (skillsPinned && mobileSkillsScene) {
-    const start = mobileSkillsScene.getBoundingClientRect().top + scrollY - navHeight - 12;
-    window.scrollTo({ top: start + skillsDistance * (index + 0.5) / skillButtons.length, behavior: "instant" });
-  }
+  const panel = skillPanels[index];
+  if (!panel) return;
+  // Land with the category just below the sticky bar.
+  const top = panel.getBoundingClientRect().top + scrollY - navHeight - (skillsBar?.offsetHeight ?? 0) + 1;
+  window.scrollTo({ top, behavior: reducedMotion.matches ? "auto" : "smooth" });
 }));
+
+function updateMobileSkills() {
+  if (!mobileSkillsScene || !mobileSkills || !skillPanels.length) return;
+  if (!nearby.has(mobileSkillsScene) || !mobileSkills.getClientRects().length) return;
+  // offsetTop ignores the reveal transform, so the reading line stays stable.
+  const sceneTop = mobileSkillsScene.getBoundingClientRect().top;
+  const barBottom = navHeight + (skillsBar?.offsetHeight ?? 0);
+  const line = barBottom + (innerHeight - barBottom) * 0.3;
+  let active = 0;
+  skillPanels.forEach((panel, index) => {
+    const top = sceneTop + panel.offsetTop;
+    if (top <= line) active = index;
+    if (top < innerHeight * 0.9) panel.classList.add("is-visible");
+  });
+  const panel = skillPanels[active];
+  const within = clamp((line - sceneTop - panel.offsetTop) / Math.max(1, panel.offsetHeight));
+  set(mobileSkillsScene, "--skills-progress", (active + within) / skillPanels.length);
+  selectSkill(active);
+}
 const nearby = new Set<Element>();
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
 const set = (element: HTMLElement | null, name: string, value: number) =>
@@ -170,13 +196,6 @@ function measure() {
     editorEnd = Math.max(editorStart + 1, top - navHeight - 32);
   }
   const immersive = desktop.matches && !reducedMotion.matches;
-  skillsPinned = !reducedMotion.matches && innerWidth < 768 && !!mobileSkills &&
-    mobileSkills.offsetHeight <= innerHeight - navHeight - 36;
-  // Pin only when the complete skill explorer fits within the viewport.
-  skillsDistance = Math.max(520, innerHeight * 1.05);
-  mobileSkillsScene?.style.setProperty("--mobile-skills-height", `${mobileSkills?.offsetHeight ?? 0}px`);
-  mobileSkillsScene?.style.setProperty("--mobile-skills-distance", `${skillsDistance}px`);
-  mobileSkillsScene?.classList.toggle("is-pinned", skillsPinned);
   if (journey && steps.length) {
     journey.style.setProperty("--journey-track-height", `${steps[steps.length - 1].offsetTop - steps[0].offsetTop}px`);
   }
@@ -264,6 +283,7 @@ function update() {
   set(root, "--reading-progress", clamp(scrollY / Math.max(1, root.scrollHeight - innerHeight)));
   const current = navSections.filter(section => section.getBoundingClientRect().top <= navHeight + 100).at(-1)?.id ?? "home";
   navAnchors.forEach(link => { const active = link.hash === `#${current}`; link.classList.toggle("is-current", active); if (active) link.setAttribute("aria-current", "location"); else link.removeAttribute("aria-current"); });
+  updateMobileSkills();
   if (reducedMotion.matches) { writeCode(1, true); return; }
 
   if (hero && nearby.has(hero)) {
@@ -316,14 +336,6 @@ function update() {
   }
 
   architectureProgress();
-  if (skillsPinned && mobileSkillsScene && nearby.has(mobileSkillsScene)) {
-    const progress = clamp((navHeight + 12 - mobileSkillsScene.getBoundingClientRect().top) / skillsDistance);
-    set(mobileSkillsScene, "--skills-progress", progress);
-    // A focused project link must not disappear while someone is using the keyboard.
-    if (!skillPanels.some(panel => panel.contains(document.activeElement))) {
-      selectSkill(Math.min(skillButtons.length - 1, Math.floor(progress * skillButtons.length)));
-    }
-  }
 
   if (projects && nearby.has(projects)) {
     const top = projects.getBoundingClientRect().top;
@@ -387,7 +399,6 @@ projects?.addEventListener("focusin", () => {
 projects?.addEventListener("focusout", () => schedule(true));
 editor?.addEventListener("focusin", () => schedule());
 editor?.addEventListener("focusout", () => schedule());
-mobileSkills?.addEventListener("focusout", () => schedule());
 pipeline?.addEventListener("architecture-manual", () => {
   manualArchitecture = true;
   schedule(true);
