@@ -1,91 +1,8 @@
----
+﻿---
 import ArchitectureFlow from "./ArchitectureFlow.astro";
 import MobileSkills from "./MobileSkills.astro";
 
-const categories = [
-  {
-    "id": "frontend",
-    "name": "Frontend",
-    "title": "Des interfaces claires et réactives",
-    "description": "Je construis des interfaces web avec des composants réutilisables et une mise en page adaptée à chaque écran.",
-    "context": "En pratique",
-    "technologies": [
-      "React 19",
-      "JavaScript",
-      "Vue.js",
-      "Next.js",
-      "Astro",
-      "Tailwind CSS",
-      "HTML5 / Semantic",
-      "CSS Modulaire",
-      "State Management"
-    ]
-  },
-  {
-    "id": "backend",
-    "name": "Backend",
-    "title": "La logique derrière l’interface",
-    "description": "Je structure les API, la validation des données et l’authentification. J’étudie aussi les design patterns pour mieux organiser la logique des applications.",
-    "context": "API & données",
-    "technologies": [
-      "Node.js",
-      "Express",
-      "Prisma ORM",
-      "RESTful APIs",
-      "Auth & JWT",
-      "Middleware Architecture",
-      "Design Patterns (en cours)"
-    ]
-  },
-  {
-    "id": "data",
-    "name": "Données",
-    "title": "Des données bien organisées",
-    "description": "Je modélise les relations entre les données et j’utilise SQL pour les enregistrer, les retrouver et les faire évoluer.",
-    "context": "Modélisation",
-    "technologies": [
-      "PostgreSQL",
-      "SQL",
-      "MySQL",
-      "Schema Migrations",
-      "Relations & Indexation"
-    ]
-  },
-  {
-    "id": "devops",
-    "name": "DevOps",
-    "title": "Le déploiement en apprentissage",
-    "description": "Je pratique Git, mais je n’ai pas encore déployé d’application en production. J’apprends actuellement GitLab, Docker, Linux et les différentes étapes d’un déploiement.",
-    "context": "DevOps & déploiement · En cours d’apprentissage",
-    "technologies": [
-      "Git & GitHub Flow",
-      "GitHub Actions (CI/CD)",
-      "GitLab (en cours)",
-      "Docker Basics",
-      "Administration Linux (en cours)",
-      "Postman ",
-      "Linux CLI",
-      "Swagger / OpenAPI"
-    ]
-  },
-  {
-    "id": "applied-ai",
-    "name": "Intelligence artificielle générative",
-    "shortName": "Applied AI",
-    "title": "Intelligence artificielle générative",
-    "description": "Intégration de modèles de langage dans des applications logicielles, génération de réponses structurées et exploration des architectures d’agents intelligents.",
-    "context": "Applied AI · En cours d’acquisition",
-    "technologies": [
-      "Python",
-      "Large Language Models (LLM)",
-      "LLM API Integration",
-      "Pydantic",
-      "Structured Outputs (JSON)",
-      "Token Optimization",
-      "AI Agents — en cours d’acquisition"
-    ]
-  }
-];
+import { skillCategories as categories } from '../data/skills';
 
 ---
 
@@ -125,11 +42,11 @@ const categories = [
         <div class="skill-row">
           <span class="number">0{index + 1}</span>
           <div class="skill-meta">
-            <h3>{category.id === 'applied-ai' && <svg class="ai-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="6" r="2"/><circle cx="20" cy="6" r="2"/><circle cx="4" cy="18" r="2"/><circle cx="20" cy="18" r="2"/><path d="M9.5 10.4 5.7 7.2m8.8 3.2 3.8-3.2m-8.8 6.4-3.8 3.2m8.8-3.2 3.8 3.2"/></svg>}{category.id === 'data' ? 'Database' : category.id === 'devops' ? 'DevOps & QA' : category.name}</h3>
-            {category.id === 'applied-ai' && <p class="skill-description">{category.description}</p>}
+            <h3>{category.id === 'applied-ai' && <svg class="ai-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="6" r="2"/><circle cx="20" cy="6" r="2"/><circle cx="4" cy="18" r="2"/><circle cx="20" cy="18" r="2"/><path d="M9.5 10.4 5.7 7.2m8.8 3.2 3.8-3.2m-8.8 6.4-3.8 3.2m8.8-3.2 3.8 3.2"/></svg>}{category.name}</h3>
+            <p class="skill-description">{category.description}</p>
             {category.href ? <a class="skill-subtitle" href={category.href}>{category.context}</a> : <span class="skill-subtitle">{category.context}</span>}
           </div>
-          <div class="tags">{category.technologies.map(tech => <span>{tech}</span>)}</div>
+          <div class="tags">{category.technologies.map(tech => <span>{tech}</span>)}{category.exploring?.map(tech => <span class="exploring" title="En exploration">{tech} <small>↗</small></span>)}</div>
         </div>
       ))}
     </div>
@@ -272,6 +189,8 @@ const categories = [
     transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
   }
 
+  .tags .exploring { border-style: dashed; }
+  .tags .exploring small { font-size: .65rem; color: var(--accent-sage); }
   .tags span:hover {
     background: var(--accent-sage);
     color: #fff;

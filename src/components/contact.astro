@@ -13,7 +13,7 @@ const base = `${import.meta.env.BASE_URL}/`;
       </div>
 
       <h2>
-        Un stage ? Un projet ?<br />
+        Un stage&nbsp;? Un projet&nbsp;?<br />
         <span class="gradient-text">Échangeons.</span>
       </h2>
 
@@ -30,6 +30,7 @@ const base = `${import.meta.env.BASE_URL}/`;
           <span class="email-arrow">↗</span>
         </a>
 
+        <button type="button" class="copy-email" data-copy-email aria-live="polite">Copier l’adresse e-mail</button>
         <div class="socials">
           <a
             href="https://linkedin.com/in/bendidi-kaoutar-87b866317"
@@ -66,7 +67,16 @@ const base = `${import.meta.env.BASE_URL}/`;
   </div>
 </section>
 
+<script>
+  const copyButton = document.querySelector<HTMLButtonElement>('[data-copy-email]');
+  copyButton?.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('bendidikaoutar05@gmail.com'); copyButton.textContent = 'Adresse copiée ✓'; setTimeout(() => { copyButton.textContent = 'Copier l’adresse e-mail'; }, 2200); }
+    catch { copyButton.textContent = 'Copie indisponible'; }
+  });
+</script>
 <style>
+  .copy-email { margin: 10px 0 18px; padding: 6px 0; border: 0; background: transparent; color: var(--primary); cursor: pointer; font-size: .8rem; }
+  .copy-email:hover { text-decoration: underline; text-underline-offset: 3px; }
   .contact {
     padding: 110px 0 130px;
     background: var(--bg-subtle);

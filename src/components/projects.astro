@@ -82,7 +82,7 @@ const otherProjects = projects.slice(2);
       <div class="project-slot featured-slot" style="--project-index: 0"><article class="featured-project project-card intelliops-project" id="project-intelliops">
       <div class="project-bar"><span>01 / intelliops</span><span>Projet académique collaboratif</span></div>
       <div class="intelliops-body">
-        <div class="intelliops-overline"><p class="project-label">{intelliOps.category}</p><span class="status-badge">En développement</span></div>
+        <div class="intelliops-overline"><p class="project-label">{intelliOps.category}</p><span class="status-badge">En développement</span></div><p class="intelliops-role"><strong>Mon rôle : SysAdmin & Cloud Infrastructure.</strong> Environnement virtualisé, serveurs Ubuntu, réseau inter-VM, accès SSH et pare-feu UFW, administration Ansible et stockage Linux.</p>
         <h3 class="intelliops-title">{intelliOps.title}</h3>
         <div class="intelliops-overview">
           <p class="intelliops-description">{intelliOps.description}</p>
@@ -106,7 +106,7 @@ const otherProjects = projects.slice(2);
           </div>
           <dl class="intelliops-tech">
             <div><dt>Stack technique</dt><dd>Laravel · PHP · Python · REST API · UML</dd></div>
-            <div><dt>IA & écosystème DevSecOps</dt><dd>LangChain · LangGraph · RAG · GitLab · Jenkins · Docker · Kubernetes · Prometheus</dd></div>
+            <div><dt>Workflow cible de l’équipe</dt><dd>LangChain · LangGraph · RAG · GitLab · Jenkins · Docker</dd></div><div><dt>Axes d’infrastructure en développement</dt><dd>Kubernetes · Terraform · monitoring</dd></div>
           </dl>
         </div>
       </details>
@@ -179,6 +179,8 @@ const otherProjects = projects.slice(2);
   .status-badge { display: inline-flex; align-items: center; padding: 5px 9px; border-radius: 4px; border: 1px solid var(--accent-amber); background: var(--accent-amber-light); color: var(--accent-amber); font: 700 0.68rem var(--font-mono); }
   .intelliops-title { margin-bottom: 20px; font-size: clamp(2rem, 4vw, 2.8rem); }
   .intelliops-overview, .intelliops-bottom { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 40px; }
+  .intelliops-role { margin: 0 0 20px; max-width: 78ch; font-size: .88rem; line-height: 1.65; color: var(--text-muted); }
+  .intelliops-role strong { color: var(--text-main); }
   .intelliops-description { max-width: 56ch; margin: 0; color: var(--text-muted); font-size: 0.92rem; line-height: 1.8; }
   .intelliops-flow { min-width: 0; padding: 16px 18px; border: 1px solid var(--card-border); border-radius: 7px; background: var(--bg-subtle); }
   .intelliops-body h4 { margin: 0 0 12px; color: var(--text-main); font-size: 0.82rem; }

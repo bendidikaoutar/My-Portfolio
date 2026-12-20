@@ -1,9 +1,18 @@
 ---
 const base = `${import.meta.env.BASE_URL}/`;
+const domains = [
+  { title: 'Software Engineering', description: 'Concevoir des applications structurées et évolutives.', keywords: 'UML · Architecture · POO', icon: 'M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3M9 8l-4 4 4 4m6-8 4 4-4 4' },
+  { title: 'Full Stack Development', description: 'Relier interfaces, APIs et logique métier.', keywords: 'Interfaces · REST · Services', icon: 'M3 4h18v12H3zM3 8h18M8 20h8m-4-4v4m-5-8 2 2 2-2m2 0h4' },
+  { title: 'Database Engineering & Security', description: 'Modéliser et protéger les données.', keywords: 'SQL · Modélisation · RBAC', icon: 'M20 6c0 2-4 3-8 3S4 8 4 6s4-3 8-3 8 1 8 3ZM4 6v6c0 2 4 3 8 3m8-9v4M4 12v6c0 2 4 3 8 3m6-9 4 2v3c0 3-4 5-4 5s-4-2-4-5v-3l4-2Z' },
+  { title: 'Systems & Infrastructure', description: 'Administrer des systèmes et leurs réseaux.', keywords: 'Linux · Réseaux · Ansible', icon: 'M4 3h16v6H4zM4 13h16v6H4zM7 6h.01M7 16h.01M12 9v4m-6 9h12m-6-3v3' },
+  { title: 'DevOps & DevSecOps', description: 'Automatiser la livraison et les contrôles.', keywords: 'CI/CD · Docker · Sécurité', icon: 'M8 8c-6-6-12 8-4 8 5 0 11-13 16-8 6 6-2 12-5 6M12 3v4m0 10v4M5 3l2 3m10 12 2 3' },
+  { title: 'Applied AI', description: 'Intégrer l’IA dans des applications concrètes.', keywords: 'API LLM · Python · Données', icon: 'M9 3h6v4H9zM4 17h5v4H4zM15 17h5v4h-5zM12 7v5m-6 5v-5h12v5M9 19h6' },
+];
 ---
 
 <section id="about" class="about" data-motion="about">
   <div class="about-shell">
+    <div class="about-intro">
     <header class="about-heading">
       <div class="section-kicker">
         <span>02</span>
@@ -17,62 +26,47 @@ const base = `${import.meta.env.BASE_URL}/`;
       </h2>
     </header>
 
+      <div class="about-copy">
+        <p class="about-lead" data-about-fade>
+          Je développe une approche de l’ingénierie logicielle qui relie architecture, interfaces, données et sécurité.
+        </p>
+        <p data-about-fade>
+          Mes projets me permettent de pratiquer le Full Stack, l’administration des systèmes, l’automatisation et l’intégration de l’IA. Je recherche un stage PFA pour progresser au sein d’une équipe technique.
+        </p>
+      </div>
+
+      <ol data-motion="journey" class="learning-path" aria-label="Mon parcours en informatique">
+        <li><span>Formation</span><h3>ENSA Tanger · Génie informatique</h3><p>En 4e année, je relie mes apprentissages à des applications concrètes.</p></li>
+        <li><span>Mise en pratique</span><h3>Projets personnels & collectifs</h3><p>Du Full Stack avec Dishly à la conception DevSecOps et IA appliquée avec IntelliOps.</p></li>
+        <li><span>Prochaine étape</span><h3>Un stage PFA pour progresser</h3><p>Contribuer à un projet et apprendre aux côtés d’une équipe technique.</p></li>
+      </ol>
+    </div>
+
     <aside class="profile-card" aria-label="Profil de Kaoutar Bendidi" data-about-reveal data-about-profile>
       <div class="portrait-frame">
-        <img src={`${base}kaoutar-profile-event.png`} alt="Kaoutar Bendidi lors d’un événement, devant un mur de partenaires" loading="lazy" width="1200" height="1600" />
+        <img src={`${base}kaoutar-profile-event.webp`} alt="Kaoutar Bendidi lors d’un événement, devant un mur de partenaires" loading="lazy" width="800" height="1067" />
       </div>
       <div class="profile-copy">
         <p class="profile-name">Kaoutar Bendidi</p>
         <p class="profile-role">Élève ingénieure en informatique</p>
       </div>
       <dl class="profile-details">
-        <div><dt>Formation</dt><dd>4e année · Génie informatique</dd></div>
-        <div><dt>Focus</dt><dd>Software Engineering · DevOps · Applied AI</dd></div>
+        <div><dt>Formation</dt><dd>ENSA Tanger · 4e année</dd></div>
+        <div><dt>Focus</dt><dd>Software Engineering · DevSecOps · Applied AI</dd></div>
       </dl>
     </aside>
 
-    <div class="about-copy">
-      <p class="about-lead" data-about-fade>
-        Étudiante en quatrième année de génie informatique, j’aime comprendre comment l’architecture, le backend, la sécurité et l’interface fonctionnent ensemble.
-      </p>
-      <p data-about-fade>
-        Mes projets me permettent de relier la théorie à la pratique : structurer une API, modéliser les données, sécuriser les accès, puis améliorer l’ensemble. J’approfondis actuellement les design patterns, l’administration Linux et l’intégration de l’IA générative dans les applications. Je recherche un stage PFA pour progresser au sein d’une équipe technique.
-      </p>
-    </div>
-
-    <ol data-motion="journey" class="learning-path" aria-label="Mon parcours en informatique">
-      <li><span>Formation</span><h3>Génie informatique</h3><p>En 4e année, je relie mes apprentissages à des applications concrètes.</p></li>
-      <li><span>Mise en pratique</span><h3>Projets personnels & collectifs</h3><p>Du Full Stack avec Dishly à la conception DevSecOps et IA appliquée avec IntelliOps.</p></li>
-      <li><span>Prochaine étape</span><h3>Un stage PFA pour progresser</h3><p>Contribuer à un projet et apprendre aux côtés d’une équipe technique.</p></li>
-    </ol>
-
     <div class="expertise-list" aria-label="Domaines que je pratique">
-      <article class="expertise-item" data-about-reveal>
-        <span class="expertise-number">01</span>
-        <div>
-          <h3>Développement frontend</h3>
-          <p>Interfaces typées, composants réutilisables et accessibilité native.</p>
-        </div>
-        <span class="expertise-stack">React · TypeScript · Astro</span>
-      </article>
-
-      <article class="expertise-item" data-about-reveal>
-        <span class="expertise-number">02</span>
-        <div>
-          <h3>Backend & APIs</h3>
-          <p>Services RESTful, validation, sécurité et persistance relationnelle.</p>
-        </div>
-        <span class="expertise-stack">Node.js · Express · Prisma</span>
-      </article>
-
-      <article class="expertise-item" data-about-reveal>
-        <span class="expertise-number">03</span>
-        <div>
-          <h3>Exploration DevOps</h3>
-          <p>Pratique de l’intégration continue et apprentissage des conteneurs.</p>
-        </div>
-        <span class="expertise-stack">GitHub Actions · Docker · CI/CD</span>
-      </article>
+      {domains.map(domain => (
+        <article class="expertise-item" data-domain-card>
+          <div class="expertise-card">
+            <span class="expertise-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d={domain.icon} /></svg></span>
+            <h3>{domain.title}</h3>
+            <p>{domain.description}</p>
+            <span class="expertise-keywords">{domain.keywords}</span>
+          </div>
+        </article>
+      ))}
     </div>
   </div>
 </section>
@@ -80,7 +74,7 @@ const base = `${import.meta.env.BASE_URL}/`;
 
 <style>
   .about {
-    padding: 120px 0;
+    padding: 88px 0;
     border-top: 1px solid var(--border);
   }
 
@@ -89,9 +83,12 @@ const base = `${import.meta.env.BASE_URL}/`;
     margin: 0 auto;
     display: grid;
     grid-template-columns: minmax(0, 1.05fr) minmax(240px, 0.55fr);
-    gap: 36px 64px;
+    gap: 24px 56px;
     align-items: start;
   }
+
+  .about-intro { min-width: 0; container: about-intro / inline-size; }
+  .about-heading { margin-bottom: 24px; }
 
   .section-kicker {
     display: flex;
@@ -224,10 +221,13 @@ const base = `${import.meta.env.BASE_URL}/`;
 
   .expertise-list {
     grid-column: 1 / -1;
-    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 12px;
   }
 
-  .learning-path { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding: 0; margin: 12px 0; list-style: none; }
+  .learning-path { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding: 0; margin: 40px 0 0; list-style: none; }
   .learning-path li { position: relative; border-top: 1px solid var(--border); padding: 24px 0 0; }
   .learning-path li::before { content: ""; position: absolute; top: -4px; left: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--primary); }
   .learning-path span { font: 0.68rem var(--font-mono); color: var(--primary); }
@@ -235,42 +235,94 @@ const base = `${import.meta.env.BASE_URL}/`;
   .learning-path p { font-size: 0.85rem; line-height: 1.75; color: var(--text-muted); margin: 0; }
 
   .expertise-item {
+    min-width: 0;
+  }
+
+  .expertise-card {
+    height: 100%;
     display: grid;
-    grid-template-columns: 42px minmax(0, 1fr) auto;
-    gap: 20px;
-    align-items: center;
-    padding: 24px 0;
-    border-bottom: 1px solid var(--border);
+    grid-template-columns: 32px minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    gap: 10px 12px;
+    padding: 20px;
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    background: var(--card);
+    transition: transform 280ms ease, border-color 280ms ease, box-shadow 280ms ease, background-color 280ms ease;
   }
 
-  .expertise-number {
+  .expertise-icon {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    background: var(--accent-sage-light);
     color: var(--accent-sage);
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    font-weight: 700;
+    transition: transform 280ms ease, color 280ms ease, background-color 280ms ease;
   }
 
+  .expertise-icon svg { width: 22px; height: 22px; }
   .expertise-item h3, .expertise-item p { margin: 0; }
 
   .expertise-item h3 {
     color: var(--text-main);
-    font-size: 1rem;
+    align-self: center;
+    font-size: 0.92rem;
+    line-height: 1.45;
   }
 
   .expertise-item p {
-    margin-top: 3px;
+    grid-column: 1 / -1;
     color: var(--text-muted);
-    font-size: 0.88rem;
+    font-size: 0.84rem;
+    line-height: 1.65;
   }
 
-  .expertise-stack {
+  .expertise-keywords {
+    grid-column: 1 / -1;
     color: var(--text-soft);
     font-family: var(--font-mono);
-    font-size: 0.72rem;
-    text-align: right;
+    font-size: 0.67rem;
+    line-height: 1.6;
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.scroll-motion) .expertise-card {
+      --domain-phase: var(--domain-progress, 1);
+      --domain-accent: color-mix(in srgb, var(--primary) calc((1 - var(--domain-phase)) * 100%), var(--accent-sage));
+      --domain-highlight: calc(4 * var(--domain-phase) * (1 - var(--domain-phase)));
+      translate: 0 calc((1 - var(--domain-phase)) * 20px);
+      scale: calc(0.94 + var(--domain-phase) * 0.06);
+      opacity: calc(0.22 + var(--domain-phase) * 0.78);
+      border-color: color-mix(in srgb, var(--domain-accent) calc(var(--domain-highlight) * 42%), var(--card-border));
+    }
+    :global(.scroll-motion) .expertise-icon {
+      color: var(--domain-accent);
+      background: color-mix(in srgb, var(--primary-light) calc((1 - var(--domain-phase)) * 100%), var(--accent-sage-light));
+    }
+    :global(.scroll-motion) .expertise-icon svg {
+      rotate: calc((1 - var(--domain-phase)) * -12deg);
+      scale: calc(0.8 + var(--domain-phase) * 0.2);
+      opacity: calc(0.5 + var(--domain-phase) * 0.5);
+    }
+  }
 
+  @media (hover: hover) and (pointer: fine) {
+    .expertise-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+      background: color-mix(in srgb, var(--primary) 3%, var(--card));
+      box-shadow: 0 8px 24px -14px color-mix(in srgb, var(--primary) 38%, transparent);
+    }
+    .expertise-card:hover .expertise-icon { transform: rotate(-5deg) translateY(-1px); color: var(--primary); background: var(--primary-light); }
+  }
+
+  @media (max-width: 1023px) { .expertise-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  @container about-intro (max-width: 620px) {
+    .learning-path { grid-template-columns: 1fr; }
+  }
 
   @media (max-width: 800px) {
     .about { padding: 90px 0; }
@@ -296,7 +348,6 @@ const base = `${import.meta.env.BASE_URL}/`;
   }
 
   @media (max-width: 580px) {
-    .learning-path { grid-template-columns: 1fr; }
     .about { padding: 72px 0; }
     .about-shell { width: min(94%, 1120px); }
     .section-kicker { margin-bottom: 18px; font-size: 0.66rem; }
@@ -310,15 +361,11 @@ const base = `${import.meta.env.BASE_URL}/`;
 
     .portrait-frame { width: 96px; }
 
-    .expertise-item {
-      grid-template-columns: 34px 1fr;
-      gap: 14px;
-    }
-
-    .expertise-stack {
-      grid-column: 2;
-      text-align: left;
-    }
+    .expertise-list { grid-template-columns: 1fr; gap: 12px; }
+    .expertise-card { padding: 18px; }
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    .expertise-card, .expertise-icon { transition: none; transform: none !important; }
+  }
 </style>

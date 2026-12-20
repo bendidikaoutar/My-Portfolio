@@ -7,8 +7,8 @@ const base = `${import.meta.env.BASE_URL}/`;
     <div class="hero-content">
       <p class="eyebrow"><span aria-hidden="true">~/</span> BIENVENUE DANS MON UNIVERS</p>
       <h1>Kaoutar<span>Bendidi<span class="cursor" aria-hidden="true">_</span></span></h1>
-      <p class="hero-role">Élève ingénieure en 4e année de génie informatique<br /><span>Software Engineering · Full Stack · DevOps · Applied AI</span></p>
-      <p class="description">Je m’intéresse à l’architecture logicielle, au développement backend et à la sécurité applicative. J’explore l’intégration de l’IA générative dans les applications en construisant des projets concrets. Je recherche un stage PFA.</p>
+      <p class="hero-role">Élève ingénieure en 4e année de génie informatique à l’ENSA Tanger<br /><span>Software Engineering · Full Stack · DevSecOps · Applied AI</span></p>
+      <p class="description">Je conçois et développe des applications Full Stack en portant attention à leur architecture, à la sécurité des applications et des données. Mes projets me permettent aussi de pratiquer l’administration système, l’automatisation des infrastructures et l’intégration de l’IA.</p>
       <div class="buttons">
         <a href="#projects" class="primary">Explorer mes projets <span aria-hidden="true">↗</span></a>
         <a href={`${base}cv-kaoutar-bendidi.pdf`} class="secondary" download>Télécharger mon CV <span aria-hidden="true">↓</span></a>
@@ -19,25 +19,20 @@ const base = `${import.meta.env.BASE_URL}/`;
       <div class="workspace-title"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>kaoutar / workspace</span><span aria-hidden="true">⌘</span></div>
       <div class="workspace-tabs"><span class="active-tab"><span class="ts-badge">TS</span> profil.ts</span><a href="#projects">projets/ <span aria-hidden="true">↗</span></a></div>
       <div class="editor">
-        <div class="line-numbers" aria-hidden="true">{Array.from({length: 21}, (_, i) => <span>{i + 1}</span>)}</div>
+        <div class="line-numbers" aria-hidden="true">{Array.from({length: 16}, (_, i) => <span>{i + 1}</span>)}</div>
         <pre tabindex="0" aria-label="Profil TypeScript"><code><span class="comment">// Apprendre. Construire. Itérer.</span>
 <span class="keyword">const</span> <span class="variable">profil</span> = &#123;
   <span class="property">nom</span>: <span class="string">"Kaoutar Bendidi"</span>,
-  <span class="property">formation</span>: <span class="string">"Génie informatique"</span>,
+  <span class="property">formation</span>: <span class="string">"ENSA Tanger · Génie informatique"</span>,
   <span class="property">année</span>: <span class="number">4</span>,
-  <span class="property">focus</span>: <span class="string">"Software Engineering · DevOps · AI"</span>,
+  <span class="property">focus</span>: <span class="string">"Software Engineering · DevSecOps · AI"</span>,
   <span class="property">stack</span>: &#123;
-    <span class="property">front</span>: <span class="string">"React · Vue · TypeScript"</span>,
-    <span class="property">back</span>: <span class="string">"Node.js · Express · Java · PHP"</span>,
-    <span class="property">data</span>: <span class="string">"PostgreSQL · MySQL · Prisma"</span>,
+    <span class="property">front</span>: <span class="string">"React · TypeScript · Astro"</span>,
+    <span class="property">back</span>: <span class="string">"Node.js · Express · Laravel"</span>,
+    <span class="property">data</span>: <span class="string">"PostgreSQL · Oracle · Prisma"</span>,
     <span class="property">ai</span>: <span class="string">"Python · LLM APIs · Pydantic"</span>
   &#125;,
-  <span class="property">apprentissage</span>: [
-    <span class="string">"Design Patterns"</span>,
-    <span class="string">"Administration Linux"</span>,
-    <span class="string">"Agentic AI"</span>,
-    <span class="string">"DevSecOps"</span>
-  ],
+  <span class="property">infra</span>: <span class="string">"Linux · Ansible · Docker"</span>,
   <span class="property">recherche</span>: <span class="string">"Stage PFA"</span>
 &#125; <span class="keyword">as const</span>;
 <span class="comment">// La suite se construit en projets.</span></code></pre>
@@ -57,7 +52,9 @@ const base = `${import.meta.env.BASE_URL}/`;
   .hello { color: var(--text-muted); margin: 0 0 10px; font-size: 1rem; }
   h1 { margin: 0 0 24px; font-size: clamp(3.4rem, 6.5vw, 5.7rem); line-height: 1.03; letter-spacing: -0.065em; font-weight: 800; }
   h1 > span { display: block; color: var(--primary); }
-  .cursor { color: var(--accent-sage); font-weight: 500; }
+  .cursor { display: inline-block; color: var(--accent-sage); font-weight: 500; animation: name-cursor 1.2s ease-in-out infinite; }
+  @keyframes name-cursor { 0%, 35%, 100% { opacity: 1; } 65% { opacity: 0.3; } }
+  @media (prefers-reduced-motion: reduce) { .cursor { animation: none; opacity: 1; } }
   .hero-role { font-size: clamp(1rem, 1.5vw, 1.15rem); line-height: 1.7; font-weight: 600; margin: 0 0 20px; }
   .hero-role span { color: var(--text-muted); font-weight: 400; }
   .description { color: var(--text-muted); max-width: 480px; font-size: 0.98rem; line-height: 1.85; }

@@ -85,6 +85,7 @@ html:not([data-dev-mode="true"]) #skills .category-controls button[aria-pressed=
 :root { color-scheme: light; }
 html[data-dev-mode="true"] { color-scheme: dark; }
 section[id] { scroll-margin-top: 90px; }
+@media (max-width: 820px) { section[id] { scroll-margin-top: 78px; } }
 :focus-visible { outline: 3px solid var(--primary); outline-offset: 4px; }
 .skip-link { position: fixed; top: 12px; left: 12px; z-index: 2000; padding: 10px 16px; background: var(--card); border: 1px solid var(--primary); transform: translateY(-160%); }
 .skip-link:focus { transform: translateY(0); }

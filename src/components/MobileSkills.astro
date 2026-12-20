@@ -1,15 +1,6 @@
----
-interface Category {
-  id: string;
-  name: string;
-  shortName?: string;
-  title: string;
-  description: string;
-  context: string;
-  href?: string;
-  technologies: string[];
-}
-interface Props { categories: Category[]; }
+﻿---
+import type { SkillCategory } from '../data/skills';
+interface Props { categories: SkillCategory[]; }
 const { categories } = Astro.props;
 ---
 
@@ -30,7 +21,7 @@ const { categories } = Astro.props;
         <h3 id={`skill-title-${category.id}`}>{category.id === 'applied-ai' && <svg class="ai-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="6" r="2"/><circle cx="20" cy="6" r="2"/><circle cx="4" cy="18" r="2"/><circle cx="20" cy="18" r="2"/><path d="M9.5 10.4 5.7 7.2m8.8 3.2 3.8-3.2m-8.8 6.4-3.8 3.2m8.8-3.2 3.8 3.2"/></svg>}{category.title}</h3>
         <p class="category-description">{category.description}</p>
         <ul class="technology-list" aria-label={`Technologies ${category.name}`}>
-          {category.technologies.map(tech => <li>{tech}</li>)}
+          {category.technologies.map(tech => <li>{tech}</li>)}{category.exploring?.map(tech => <li class="exploring">{tech} <small>↗ en exploration</small></li>)}
         </ul>
         <div class="category-context">
           {category.href ? <a href={category.href}>{category.context}</a> : <p>{category.context}</p>}
@@ -59,10 +50,8 @@ const { categories } = Astro.props;
     .explorer-header { display: flex; justify-content: space-between; gap: 10px; padding: 14px 18px; background: var(--bg); border-bottom: 1px solid var(--card-border); font: 0.72rem var(--font-mono); color: var(--text-soft); }
     .explorer-header span:first-child { color: var(--primary); }
     .category-controls { display: none; }
-    .is-interactive .category-controls { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; padding: 16px 14px 0; }
-    .category-controls button { grid-column: span 2; min-height: 44px; min-width: 0; padding: 8px 4px; font-size: 0.75rem; font-weight: 600; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text-muted); cursor: pointer; touch-action: manipulation; }
-    .category-controls button:nth-child(4),
-    .category-controls button:nth-child(5) { grid-column: span 3; }
+    .is-interactive .category-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 16px 14px 0; }
+    .category-controls button { grid-column: auto; min-height: 44px; min-width: 0; padding: 8px 4px; font-size: 0.75rem; font-weight: 600; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text-muted); cursor: pointer; touch-action: manipulation; }
     .category-controls button[aria-pressed="true"] { background: var(--primary-light); border-color: var(--primary); color: var(--primary); }
     .category-controls button:hover { border-color: var(--primary); }
     .category-controls button:focus-visible { outline-offset: 2px; }
@@ -76,6 +65,8 @@ const { categories } = Astro.props;
     .category-description { margin: 0 0 20px; font-size: 0.88rem; line-height: 1.75; color: var(--text-muted); }
     .technology-list { display: flex; flex-wrap: wrap; gap: 7px; padding: 0; margin: 0; list-style: none; }
     .technology-list li { padding: 7px 10px; border-radius: 4px; border: 1px solid var(--card-border); background: var(--bg-subtle); color: var(--text-muted); font: 0.72rem/1.45 var(--font-mono); overflow-wrap: anywhere; }
+    .technology-list .exploring { border-style: dashed; }
+    .technology-list small { color: var(--accent-sage); }
     .category-context { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--card-border); font-size: 0.8rem; line-height: 1.6; color: var(--primary); }
     .category-context p { margin: 0; }
     .category-context a { display: inline-block; padding: 6px 0; }

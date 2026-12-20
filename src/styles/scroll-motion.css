@@ -15,11 +15,9 @@
 .scroll-motion #about [data-motion="journey"] li.is-current::before { background: var(--accent-sage); box-shadow: 0 0 0 5px var(--accent-sage-light); }
 .scroll-motion #about [data-motion="journey"] li.is-current h3 { color: var(--primary); }
 .scroll-motion #about [data-about-reveal] {
-  opacity: calc(0.38 + var(--about-entrance, 0) * 0.62);
-  transform: translateY(calc((1 - var(--about-entrance, 0)) * 52px))
-    scale(calc(0.97 + var(--about-entrance, 0) * 0.03));
-  will-change: opacity, transform;
+  opacity: 0; transform: translateY(16px); transition: opacity 380ms ease var(--domain-delay, 0ms), transform 380ms ease var(--domain-delay, 0ms);
 }
+.scroll-motion #about [data-about-reveal].is-visible { opacity: 1; transform: none; }
 .scroll-motion #about [data-about-fade] {
   opacity: 0.35;
   transform: translateY(12px);
@@ -64,18 +62,15 @@
 .other-projects.is-stacked .project-slot { position: sticky; top: var(--project-top); z-index: calc(1 + var(--project-index)); }
 .other-projects.is-stacked .project-card { transform: scale(calc(1 - var(--project-cover, 0) * 0.04)); transform-origin: center top; box-shadow: var(--shadow-lg); }
 .scroll-motion .other-projects:not(.is-stacked) .project-card { opacity: calc(0.55 + var(--entrance, 1) * 0.45); transform: translateY(calc((1 - var(--entrance, 1)) * 16px)); }
-.scroll-motion .contact > .container { opacity: calc(0.4 + var(--entrance, 1) * 0.6); transform: translateY(calc((1 - var(--entrance, 1)) * 24px)); }
+.scroll-motion .contact > .container { opacity: 0; transform: translateY(16px); transition: opacity 380ms ease, transform 380ms ease; }
+.scroll-motion .contact.is-visible > .container { opacity: 1; transform: none; }
 .scroll-motion .contact:focus-within > .container,
 .scroll-motion .project-slot:has(:focus-visible) .project-card { opacity: 1; transform: none; }
 @media (max-width: 1023px), (max-height: 719px) {
   .scroll-motion .hero .workspace { transform: none; }
   .scroll-motion .contact > .container { transform: translateY(calc((1 - var(--entrance, 1)) * 16px)); }
-  .scroll-motion #about [data-about-reveal] {
-    transform: translateY(calc((1 - var(--about-entrance, 0)) * 36px))
-      scale(calc(0.97 + var(--about-entrance, 0) * 0.03));
-  }
 }
-@media (max-width: 580px) {
+@container about-intro (max-width: 620px) {
   .scroll-motion #about [data-motion="journey"] { padding-left: 20px; }
   .scroll-motion #about [data-motion="journey"]::before,
   .scroll-motion #about [data-motion="journey"]::after { top: 9px; width: 2px; height: var(--journey-track-height, 100%); }

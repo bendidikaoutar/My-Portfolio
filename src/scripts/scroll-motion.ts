@@ -5,6 +5,8 @@ const desktop = matchMedia("(min-width: 1024px) and (min-height: 720px)");
 const projectViewport = matchMedia("(min-height: 620px)");
 const phoneProjects = matchMedia("(max-width: 600px)");
 const nav = document.querySelector<HTMLElement>("#main-nav");
+const navSections = Array.from(document.querySelectorAll<HTMLElement>("main > section[id]"));
+const navAnchors = Array.from(document.querySelectorAll<HTMLAnchorElement>('.nav-links a[href^="#"]'));
 const hero = document.querySelector<HTMLElement>('[data-motion="hero"]');
 const editor = hero?.querySelector<HTMLPreElement>(".editor pre");
 const sourceCode = editor?.querySelector("code");
@@ -66,6 +68,7 @@ const journey = document.querySelector<HTMLElement>('[data-motion="journey"]');
 const steps = Array.from(journey?.querySelectorAll<HTMLElement>("li") ?? []);
 const about = document.querySelector<HTMLElement>('[data-motion="about"]');
 const aboutItems = Array.from(about?.querySelectorAll<HTMLElement>("[data-about-reveal]") ?? []);
+const domainCards = Array.from(about?.querySelectorAll<HTMLElement>("[data-domain-card]") ?? []);
 const aboutParagraphs = Array.from(about?.querySelectorAll<HTMLElement>("[data-about-fade]") ?? []);
 const aboutTypeGroups = Array.from(about?.querySelectorAll<HTMLElement>("[data-about-type]") ?? []).map(element => {
   const text = element.textContent ?? "";
@@ -169,7 +172,7 @@ function measure() {
   const immersive = desktop.matches && !reducedMotion.matches;
   skillsPinned = !reducedMotion.matches && innerWidth < 768 && !!mobileSkills &&
     mobileSkills.offsetHeight <= innerHeight - navHeight - 36;
-  // Keep the four changes deliberate without making mobile visitors scroll too far.
+  // Pin only when the complete skill explorer fits within the viewport.
   skillsDistance = Math.max(520, innerHeight * 1.05);
   mobileSkillsScene?.style.setProperty("--mobile-skills-height", `${mobileSkills?.offsetHeight ?? 0}px`);
   mobileSkillsScene?.style.setProperty("--mobile-skills-distance", `${skillsDistance}px`);
@@ -218,7 +221,7 @@ function architectureProgress() {
     lastArchitectureKey = "";
     return;
   }
-  if (manualArchitecture || reducedMotion.matches) return;
+  if (manualArchitecture || reducedMotion.matches || pipeline.matches(":hover, :focus-within")) return;
 
   let progress: number;
   if (architecturePinned) {
@@ -259,6 +262,8 @@ function update() {
     }
   }
   set(root, "--reading-progress", clamp(scrollY / Math.max(1, root.scrollHeight - innerHeight)));
+  const current = navSections.filter(section => section.getBoundingClientRect().top <= navHeight + 100).at(-1)?.id ?? "home";
+  navAnchors.forEach(link => { const active = link.hash === `#${current}`; link.classList.toggle("is-current", active); if (active) link.setAttribute("aria-current", "location"); else link.removeAttribute("aria-current"); });
   if (reducedMotion.matches) { writeCode(1, true); return; }
 
   if (hero && nearby.has(hero)) {
@@ -293,12 +298,20 @@ function update() {
       const bounds = item.getBoundingClientRect();
       // Use a long scroll range so the content rises gradually instead of popping in.
       const progress = clamp((innerHeight * 0.94 - bounds.top) / (innerHeight * 0.68));
-      set(item, "--about-entrance", progress);
+      if (progress > 0.25) item.classList.add("is-visible");
+    });
+    // Measure the stationary article, keeping scroll motion separate from hover transforms.
+    // Stagger in scroll distance so the same positions also reverse the cascade.
+    const domainDistance = Math.min(260, innerHeight * 0.32);
+    const domainStagger = Math.min(28, innerHeight * 0.035);
+    domainCards.forEach((card, index) => {
+      const top = card.getBoundingClientRect().top;
+      set(card, "--domain-progress", clamp((innerHeight * 0.94 - top - index * domainStagger) / domainDistance));
     });
     aboutTypeGroups.forEach(group => {
       const bounds = group.element.getBoundingClientRect();
       const progress = clamp((innerHeight * 0.92 - bounds.top) / (innerHeight * 0.62));
-      revealAboutText(group, progress);
+      revealAboutText(group, Math.max(group.count / Math.max(1, group.tokens.length), progress));
     });
   }
 
@@ -327,7 +340,7 @@ function update() {
   }
 
   if (contact && nearby.has(contact)) {
-    set(contact, "--entrance", clamp((innerHeight * 0.92 - contact.getBoundingClientRect().top) / (innerHeight * 0.3)));
+    if (contact.getBoundingClientRect().top < innerHeight * 0.9) contact.classList.add("is-visible");
   }
 }
 

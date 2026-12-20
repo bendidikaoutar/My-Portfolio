@@ -1,171 +1,75 @@
 ---
-// ArchitectureFlow.astro - Interactive Full Stack Data Pipeline & Architecture diagram
 ---
-
 <div class="arch-flow" id="arch-pipeline">
   <div class="arch-header">
-    <div class="arch-badge">
-      <span class="live-dot"></span>
-      <span>Le trajet d’une requête</span>
-    </div>
-    <span class="arch-hint">Explorez les couches d’une application Full Stack</span>
+    <div class="arch-badge"><span class="live-dot" aria-hidden="true"></span><span>Le trajet d’une requête</span></div>
+    <span class="arch-hint">Sélectionnez une couche pour voir son rôle</span>
   </div>
-
-  <div class="pipeline-track">
-    <!-- Step 1: Frontend Client -->
-    <div class="pipeline-node active" data-node="client" tabindex="0" role="button" aria-controls="arch-detail-card">
-      <div class="node-icon">01</div>
-      <div class="node-body">
-        <span class="node-tier">CLIENT TIER</span>
-        <h4>Frontend SPA</h4>
-        <span class="node-tech">React · JavaScript · Vue.js</span>
-      </div>
-      <div class="connection-line">
-        <span class="data-packet"></span>
-      </div>
-    </div>
-
-    <!-- Step 2: REST API / Controller -->
-    <div class="pipeline-node" data-node="api" tabindex="0" role="button" aria-controls="arch-detail-card">
-      <div class="node-icon">02</div>
-      <div class="node-body">
-        <span class="node-tier">SERVICE TIER</span>
-        <h4>REST API & Controllers</h4>
-        <span class="node-tech">Node.js · Express · Middleware</span>
-      </div>
-      <div class="connection-line">
-        <span class="data-packet"></span>
-      </div>
-    </div>
-
-    <!-- Step 3: ORM & Database -->
-    <div class="pipeline-node" data-node="database" tabindex="0" role="button" aria-controls="arch-detail-card">
-      <div class="node-icon">03</div>
-      <div class="node-body">
-        <span class="node-tier">PERSISTENCE TIER</span>
-        <h4>Data Engine</h4>
-        <span class="node-tech">PostgreSQL · Prisma ORM · SQL</span>
-      </div>
-      <div class="connection-line">
-        <span class="data-packet"></span>
-      </div>
-    </div>
-
-    <!-- Step 4: DevOps & CI/CD -->
-    <div class="pipeline-node" data-node="devops" tabindex="0" role="button" aria-controls="arch-detail-card">
-      <div class="node-icon">04</div>
-      <div class="node-body">
-        <span class="node-tier">INFRA TIER</span>
-        <h4>DevOps & Delivery</h4>
-        <span class="node-tech">Git · GitHub Actions · GitLab</span>
-      </div>
-    </div>
+  <div class="pipeline-track" aria-label="Flux principal : Frontend vers API REST vers persistance">
+    {[
+      ['client', '01', 'INTERFACE', 'Frontend', 'React · Vue.js · Astro'],
+      ['api', '02', 'SERVICE', 'REST API', 'Node.js · Express · Laravel'],
+      ['database', '03', 'PERSISTANCE', 'Data Persistence', 'SQL · PostgreSQL · Prisma']
+    ].map(([key, number, tier, title, tech], index) => (
+      <button type="button" class="pipeline-node" data-node={key} aria-controls="arch-detail-card" aria-pressed={index === 0 ? 'true' : 'false'}>
+        <span class="node-icon">{number}</span>
+        <span class="node-body"><span class="node-tier">{tier}</span><strong>{title}</strong><span class="node-tech">{tech}</span></span>
+        {index < 2 && <span class="connection-line" aria-hidden="true"><span class="data-packet"></span></span>}
+      </button>
+    ))}
   </div>
-
-  <!-- Detail Display Card -->
-  <div class="arch-detail-card" id="arch-detail-card">
-    <div class="detail-header">
-      <span class="detail-badge" id="arch-badge">CLIENT TIER</span>
-      <h3 id="arch-title">Interfaces frontend — React, JavaScript & Vue.js</h3>
-    </div>
-    <p class="detail-desc" id="arch-desc">
-      Conception d’interfaces modulaires, composants réutilisables, appels d’API et mise en page responsive avec React, JavaScript et Vue.js.
-    </p>
-    <div class="detail-tags" id="arch-tags">
-      <span>Virtual DOM</span>
-      <span>Custom Hooks</span>
-      <span>Vue.js</span>
-      <span>Responsive UI</span>
-    </div>
+  <div class="architecture-support" aria-label="Fonctions associées à l’architecture">
+    {[
+      ['infrastructure', 'Infrastructure', 'Héberge et exécute les composants'],
+      ['delivery', 'CI/CD', 'Livre les changements'],
+      ['observability', 'Observabilité', 'Supervise les composants'],
+      ['ai', 'Service IA', 'Optionnel, connecté au backend']
+    ].map(([key, title, summary]) => (
+      <button type="button" class="pipeline-node support-node" data-node={key} aria-controls="arch-detail-card" aria-pressed="false">
+        <strong>{title}</strong><span>{summary}</span>
+      </button>
+    ))}
+  </div>
+  <div class="arch-detail-card" id="arch-detail-card" aria-live="polite">
+    <div class="detail-header"><span class="detail-badge" id="arch-badge">INTERFACE</span><h3 id="arch-title">Frontend</h3></div>
+    <p class="detail-desc" id="arch-desc">L’interface reçoit les actions et appelle l’API REST.</p>
+    <div class="detail-tags" id="arch-tags"></div>
   </div>
 </div>
-
 <script>
-  interface NodeDetail {
-    badge: string;
-    title: string;
-    desc: string;
-    tags: string[];
-  }
-
-  const nodeDetails: Record<string, NodeDetail> = {
-    client: {
-      badge: "CLIENT TIER · FRONTEND",
-      title: "Interface Réactive & Expérience Utilisateur",
-      desc: "Développement d’interfaces modulaires avec React, JavaScript et Vue.js. Gestion d’état, appels d’API asynchrones, composants réutilisables et mise en page responsive.",
-      tags: ["React 19", "JavaScript", "Vue.js", "Tailwind / CSS Modulaire", "Vite"]
-    },
-    api: {
-      badge: "SERVICE TIER · BACKEND",
-      title: "Architecture API REST & Logique Métier",
-      desc: "Conception de points d'entrée RESTful structurés avec Node.js et Express. Mise en place de middlewares (authentification JWT, validation des requêtes, gestion centralisée des erreurs et limitation de débit).",
-      tags: ["Node.js", "Express", "RESTful Routes", "Error Handling", "Async/Await", "Postman"]
-    },
-    database: {
-      badge: "PERSISTENCE TIER · DATA",
-      title: "Persistance des Données & Schémas Relationnels",
-      desc: "Modélisation de schémas relationnels sous PostgreSQL avec l'ORM Prisma. Optimisation des requêtes, migrations versionnées, intégrité référentielle et transactions ACID fiables.",
-      tags: ["PostgreSQL", "Prisma ORM", "Migrations", "Indexation SQL", "Relations 1:N & N:M"]
-    },
-    devops: {
-      badge: "INFRA TIER · DEVOPS",
-      title: "DevOps & Déploiement — En apprentissage",
-      desc: "Je pratique Git, mais je n’ai pas encore déployé d’application en production. J’apprends actuellement GitLab, GitHub Actions, Docker, Linux et les étapes nécessaires pour préparer un futur déploiement.",
-      tags: ["Git Flow", "GitHub Actions", "GitLab", "CI/CD (en cours)", "Docker Basics", "Linux CLI"]
-    }
+  const details: Record<string, { badge: string; title: string; desc: string; tags: string[] }> = {
+    client: { badge: 'INTERFACE', title: 'Frontend', desc: 'L’interface reçoit les actions et appelle l’API REST.', tags: ['Composants', 'Accessibilité', 'Responsive'] },
+    api: { badge: 'SERVICE', title: 'REST API', desc: 'L’API valide les requêtes, applique la logique métier et échange avec la persistance.', tags: ['Routes REST', 'Validation', 'Authentification'] },
+    database: { badge: 'PERSISTANCE', title: 'Data Persistence', desc: 'La base conserve les données relationnelles ; Prisma peut gérer leur accès et leurs migrations.', tags: ['SQL', 'Relations', 'Migrations'] },
+    infrastructure: { badge: 'SUPPORT', title: 'Infrastructure', desc: 'Les serveurs, réseaux et conteneurs hébergent et exécutent les composants. Ils ne constituent pas une étape de la requête.', tags: ['Linux', 'Réseau', 'Ansible'] },
+    delivery: { badge: 'TRANSVERSE', title: 'CI/CD', desc: 'Le pipeline vérifie et livre les changements de code, indépendamment du trajet d’une requête utilisateur.', tags: ['GitHub Actions', 'Tests', 'Contrôles'] },
+    observability: { badge: 'TRANSVERSE', title: 'Observabilité', desc: 'La supervision suit l’état des services et aide à diagnostiquer les incidents.', tags: ['Logs', 'Métriques', 'Monitoring'] },
+    ai: { badge: 'OPTIONNEL', title: 'Service IA', desc: 'Quand un cas d’usage le demande, le backend peut appeler un service d’intelligence artificielle.', tags: ['API LLM', 'Réponses structurées'] }
   };
-
-  const pipeline = document.getElementById("arch-pipeline");
-  let selectedKey = "";
-  const nodes = document.querySelectorAll<HTMLElement>(".pipeline-node");
-  const badgeEl = document.getElementById("arch-badge");
-  const titleEl = document.getElementById("arch-title");
-  const descEl = document.getElementById("arch-desc");
-  const tagsEl = document.getElementById("arch-tags");
-
-  function selectNode(key: string) {
-    const data = nodeDetails[key];
-    if (!data || selectedKey === key) return;
-    selectedKey = key;
-
-    nodes.forEach(n => { n.classList.remove("active"); n.setAttribute("aria-pressed", "false"); });
-    const activeNode = document.querySelector<HTMLElement>(`.pipeline-node[data-node="${key}"]`);
-    activeNode?.classList.add("active");
-    activeNode?.setAttribute("aria-pressed", "true");
-
-    if (badgeEl) badgeEl.textContent = data.badge;
-    if (titleEl) titleEl.textContent = data.title;
-    if (descEl) descEl.textContent = data.desc;
-    if (tagsEl) {
-      tagsEl.innerHTML = data.tags.map(t => `<span>${t}</span>`).join("");
+  const flow = document.getElementById('arch-pipeline');
+  const cards = Array.from(flow?.querySelectorAll<HTMLButtonElement>('[data-node]') ?? []);
+  let selected = '';
+  let manualUntil = 0;
+  function select(key: string, manual = false) {
+    const item = details[key];
+    if (!item || (manualUntil > Date.now() && !manual)) return;
+    if (manual) {
+      manualUntil = Date.now() + 12000;
+      flow?.dispatchEvent(new CustomEvent('architecture-manual', { bubbles: true }));
     }
+    if (selected === key) return;
+    selected = key;
+    cards.forEach(card => { const active = card.dataset.node === key; card.classList.toggle('active', active); card.setAttribute('aria-pressed', String(active)); });
+    const badge = document.getElementById('arch-badge'), title = document.getElementById('arch-title'), desc = document.getElementById('arch-desc'), tags = document.getElementById('arch-tags');
+    if (badge) badge.textContent = item.badge;
+    if (title) title.textContent = item.title;
+    if (desc) desc.textContent = item.desc;
+    if (tags) tags.replaceChildren(...item.tags.map(label => { const tag = document.createElement('span'); tag.textContent = label; return tag; }));
   }
-
-  nodes.forEach(node => {
-    node.addEventListener("click", () => {
-      const key = node.dataset.node;
-      if (key) {
-        selectNode(key);
-        pipeline?.dispatchEvent(new CustomEvent("architecture-manual", { bubbles: true, detail: { key } }));
-      }
-    });
-    node.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        const key = node.dataset.node;
-        if (key) {
-          selectNode(key);
-          pipeline?.dispatchEvent(new CustomEvent("architecture-manual", { bubbles: true, detail: { key } }));
-        }
-      }
-    });
-  });
-  pipeline?.addEventListener("architecture-scroll", (event) => {
-    selectNode((event as CustomEvent<{ key: string }>).detail.key);
-  });
-  selectNode("client");
+  cards.forEach(card => card.addEventListener('click', () => select(card.dataset.node ?? '', true)));
+  flow?.addEventListener('architecture-scroll', event => select((event as CustomEvent<{key:string}>).detail.key));
+  select('client');
 </script>
-
 <style>
   .arch-flow {
     margin-bottom: 50px;
@@ -223,7 +127,7 @@
 
   .pipeline-track {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 14px;
     margin-bottom: 24px;
     position: relative;
@@ -236,7 +140,7 @@
     padding: 16px;
     cursor: pointer;
     position: relative;
-    transition: all 0.25s ease;
+    transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
     outline: none;
   }
 
@@ -270,7 +174,7 @@
     margin-bottom: 4px;
   }
 
-  .node-body h4 {
+  .node-body strong {
     margin: 0 0 6px;
     font-size: 0.94rem;
     color: #f3eff9;
@@ -303,7 +207,7 @@
     width: 60%;
     height: 100%;
     background: #8ee0c5;
-    animation: flowPacket 2s infinite ease-in-out;
+    animation: flowPacket 2.4s infinite ease-in-out;
   }
 
   @keyframes flowPacket {
@@ -311,6 +215,14 @@
     100% { left: 100%; }
   }
 
+  .pipeline-node { width: 100%; text-align: left; color: inherit; font: inherit; }
+  .architecture-support { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0 0 24px; }
+  .support-node { display: flex; flex-direction: column; gap: 5px; }
+  .support-node strong { font-size: .82rem; }
+  .support-node span { font-size: .7rem; color: #b7adbf; line-height: 1.4; }
+  .node-body strong { display: block; }
+  @media (max-width: 900px) { .architecture-support { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .architecture-support { grid-template-columns: 1fr; } }
   .arch-detail-card {
     background: #101724;
     border: 1px solid rgba(255, 255, 255, 0.08);
@@ -388,5 +300,6 @@
   @media (prefers-reduced-motion: reduce) {
     .live-dot { animation: none; }
     .pipeline-node { transition: none; }
+    .data-packet { animation: none; }
   }
 </style>
