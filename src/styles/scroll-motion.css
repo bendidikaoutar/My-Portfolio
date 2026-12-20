@@ -61,6 +61,23 @@
 .other-projects.is-stacked { padding-bottom: 16vh; }
 .other-projects.is-stacked .project-slot { position: sticky; top: var(--project-top); z-index: calc(1 + var(--project-index)); }
 .other-projects.is-stacked .project-card { transform: scale(calc(1 - var(--project-cover, 0) * 0.04)); transform-origin: center top; box-shadow: var(--shadow-lg); }
+/* Phone: cards stay whole and readable; only their title bars stack, at an even 8px step. */
+.scroll-motion .other-projects.is-tab-stack { gap: 0; align-items: stretch; }
+.other-projects.is-tab-stack .project-slot,
+.other-projects.is-tab-stack .project-card { display: contents; }
+.other-projects.is-tab-stack .project-card > :not(.project-bar) { background: var(--card); border-inline: 1px solid var(--card-border); }
+.other-projects.is-tab-stack .project-card > :last-child { border-bottom: 1px solid var(--card-border); border-radius: 0 0 10px 10px; }
+.other-projects.is-tab-stack .project-bar {
+  position: sticky;
+  top: calc(var(--motion-nav-height, 70px) + var(--project-index) * 8px);
+  z-index: calc(2 + var(--project-index));
+  margin-top: 28px;
+  border-top: 1px solid var(--card-border);
+  border-inline: 1px solid var(--card-border);
+  border-radius: 10px 10px 0 0;
+  box-shadow: 0 -8px 16px -6px rgba(0, 0, 0, 0.35);
+}
+.other-projects.is-tab-stack .project-slot:first-child .project-bar { margin-top: 0; }
 .scroll-motion .other-projects:not(.is-stacked) .project-card { opacity: calc(0.55 + var(--entrance, 1) * 0.45); transform: translateY(calc((1 - var(--entrance, 1)) * 16px)); }
 .scroll-motion .contact > .container { opacity: 0; transform: translateY(16px); transition: opacity 380ms ease, transform 380ms ease; }
 .scroll-motion .contact.is-visible > .container { opacity: 1; transform: none; }

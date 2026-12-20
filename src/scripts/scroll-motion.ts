@@ -208,28 +208,27 @@ function measure() {
   // Measure at the final single-column width, even when the stack is expanded.
   const projectMotion = !reducedMotion.matches && (projectViewport.matches || phoneProjects.matches);
   projects?.classList.toggle("is-scroll-layout", projectMotion);
-  projects?.classList.remove("is-stacked");
+  projects?.classList.remove("is-stacked", "is-tab-stack");
   // Pointer clicks may open details without cancelling the stack. Keyboard focus
   // still switches to the plain list so every control remains easy to reach.
   const interacting = !!projects?.querySelector(":focus-visible") || anchorProject;
   let titleHeight = 0;
   projectInsets = slots.map((slot, index) => {
     // Leave the previous title bars exposed, with 12px extra separation per window.
-    const stackedInset = navHeight + 24 + index * 12 + titleHeight;
-    // A phone card can be taller than the viewport. Let its top scroll away
-    // before it sticks so the bottom remains readable as the next card arrives.
-    const inset = phoneProjects.matches
-      ? Math.min(stackedInset, innerHeight - cards[index].offsetHeight - 24)
-      : stackedInset;
+    const inset = navHeight + 24 + index * 12 + titleHeight;
     slot.style.setProperty("--project-top", `${inset}px`);
     titleHeight += cards[index].querySelector<HTMLElement>(".project-bar")?.offsetHeight ?? 0;
     return inset;
   });
-  projectsPinned = projectMotion && !interacting && (phoneProjects.matches || cards.every((card, index) =>
-    card.offsetHeight <= innerHeight - projectInsets[index] - 24));
+  // Phone cards are often taller than the screen, so whole cards cannot stack
+  // without hiding content: there only the title bars stack (CSS .is-tab-stack).
+  const phoneStack = projectMotion && !interacting && phoneProjects.matches;
+  projectsPinned = projectMotion && !interacting && !phoneProjects.matches && cards.every((card, index) =>
+    card.offsetHeight <= innerHeight - projectInsets[index] - 24);
   // Read the slots before restoring sticky positioning; offsetTop can reflect sticky displacement.
   projectStarts = slots.map(slot => slot.offsetTop);
   projects?.classList.toggle("is-stacked", projectsPinned);
+  projects?.classList.toggle("is-tab-stack", phoneStack);
 }
 
 function architectureProgress() {
@@ -413,7 +412,7 @@ document.addEventListener("click", event => {
   const target = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href^="#"]') : null;
   if (target) {
     updateAnchor(target.hash);
-    if (anchorProject) projects?.classList.remove("is-stacked");
+    if (anchorProject) projects?.classList.remove("is-stacked", "is-tab-stack");
   }
 });
 window.addEventListener("hashchange", () => updateAnchor());
